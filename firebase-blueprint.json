@@ -1,0 +1,182 @@
+{
+  "entities": {
+    "Message": {
+      "title": "Message",
+      "description": "AES-encrypted custom message securely locked between Habib and Afiii",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The AES-encrypted message text contents"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "The AES-encrypted compressed photo attachment data"
+        },
+        "sender": {
+          "type": "string",
+          "description": "Friendly role name of sender (Habib or Afiii)"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The message creation timestamp (Firestore ServerTimestamp)"
+        },
+        "readStatus": {
+          "type": "string",
+          "description": "The read status of the message ('read' or 'unread')"
+        },
+        "senderUid": {
+          "type": "string",
+          "description": "UID of the message sender"
+        },
+        "senderEmail": {
+          "type": "string",
+          "description": "Email of the message sender"
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Friendly role name of sender (Habib or Afiii)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of message creation"
+        },
+        "readBy": {
+          "type": "array",
+          "description": "List of user UIDs who have read this message"
+        },
+        "replyTo": {
+          "type": "object",
+          "description": "Context map for message quotes (replies)"
+        },
+        "reactions": {
+          "type": "object",
+          "description": "Reaction map { uid: emoji } associated with the message"
+        },
+        "isDeleted": {
+          "type": "boolean",
+          "description": "Flag showing if deleted for everyone"
+        },
+        "deletedBy": {
+          "type": "string",
+          "description": "UID of user who initiated erasure"
+        }
+      },
+      "required": ["senderUid", "senderEmail", "senderName", "createdAt"]
+    },
+    "Presence": {
+      "title": "Presence",
+      "description": "Live indicator mapping current activity and composition heartbeats",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Target unique user identifier"
+        },
+        "email": {
+          "type": "string",
+          "description": "Logged-in user email"
+        },
+        "isOnline": {
+          "type": "boolean",
+          "description": "Representing active foreground connection status"
+        },
+        "isTyping": {
+          "type": "boolean",
+          "description": "Representing active keyboard writing states"
+        },
+        "lastActive": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Heartbeat timestamp updated automatically"
+        }
+      },
+      "required": ["uid", "email", "isOnline", "isTyping", "lastActive"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Protected client register map controlling role bindings and passcode hashes",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "pinHash": {
+          "type": "string",
+          "description": "Hashed SHA-256 equivalent of the second layer 4-digit PIN"
+        },
+        "passwordHash": {
+          "type": "string",
+          "description": "Bcrypt-hashed custom passphrase for private access"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "pinHash", "passwordHash", "createdAt"]
+    },
+    "GalleryUpload": {
+      "title": "GalleryUpload",
+      "description": "Future photo upload records shared by the couple",
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "Compressed base64 representing the dynamic memory picture"
+        },
+        "caption": {
+          "type": "string",
+          "description": "Love story description of the upload"
+        },
+        "date": {
+          "type": "string",
+          "description": "Shorthand date reference of the memory"
+        },
+        "category": {
+          "type": "string",
+          "description": "Category folder tab routing location"
+        },
+        "senderUid": {
+          "type": "string",
+          "description": "UID of the creator"
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Name designation of character"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["url", "caption", "date", "category", "senderUid", "senderName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Secured custom AES encrypted chats collection"
+    },
+    "/presence/{userId}": {
+      "schema": "Presence",
+      "description": "User online typing status registry"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Authorized credential profiles representing Habib & Afiii"
+    },
+    "/gallery_uploads/{uploadId}": {
+      "schema": "GalleryUpload",
+      "description": "Dynamically added pictures and memories"
+    }
+  }
+}

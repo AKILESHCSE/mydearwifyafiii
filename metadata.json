@@ -1,0 +1,6 @@
+{
+  "name": "Habib & Afiii",
+  "description": "A beautiful, premium, and romantic space documenting the love story, memories, and future dreams of Habib and Afiii.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
